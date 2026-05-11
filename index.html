@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica 4 - AJAX & JQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { background: #0d1117; color: #c9d1d9; font-family: 'Consolas', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .monitor-case { border: 1px solid #30363d; background: #161b22; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 0 20px rgba(88, 166, 255, 0.1); width: 350px; }
+        h3 { color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        #canvas-servidor { margin-top: 20px; min-height: 150px; display: flex; align-items: center; justify-content: center; }
+        img { max-width: 150px; border-radius: 5px; display: none; filter: hue-rotate(180deg); }
+        .btn-ajax { background: transparent; color: #2ea043; border: 1px solid #2ea043; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: inherit; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        .btn-ajax:hover { background: #2ea043; color: #0d1117; }
+    </style>
+</head>
+<body>
+
+    <div class="monitor-case">
+        <h3>[ ASYNC_NODE_QUERY ]</h3>
+        
+        <div id="canvas-servidor">
+            <p id="status-text">Estado: Standby...</p>
+            <img id="img-nodo" src="imagenes/servidor_activo.png" alt="Nodo Activo">
+        </div>
+
+        <button class="btn-ajax" id="trigger">EJECUTAR AJAX</button>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $("#trigger").click(function(){
+                $("#status-text").fadeOut(200, function(){
+                    $(this).text("Cargando recurso...").fadeIn(200);
+                    
+                    // Simulamos una petición AJAX exitosa
+                    setTimeout(function(){
+                        $("#status-text").html("<span style='color:#2ea043;'>CONEXIÓN EXITOSA</span>");
+                        $("#img-nodo").fadeIn(800);
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
